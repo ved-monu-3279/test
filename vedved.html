@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animals Foods & Pharmacy | Premium Pet Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .hero-slider {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.1);
+            transition: transform 8s ease-out;
+        }
+        .slide.active .slide-bg {
+            transform: scale(1);
+        }
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.15);
+        }
+        .blob-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+        }
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        .prescription-stamp {
+            border: 3px dashed #ef4444;
+            color: #ef4444;
+            transform: rotate(-15deg);
+            opacity: 0.8;
+        }
+        .grain-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .cart-badge {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 20;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+        .add-product-modal {
+            backdrop-filter: blur(8px);
+        }
+        .form-input {
+            transition: all 0.3s;
+        }
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        .category-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 grain-texture">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-full flex items-center justify-center text-white">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-stone-900 leading-tight">Animals Foods</h1>
+                        <span class="text-xs text-emerald-600 font-semibold tracking-wider uppercase">& Pharmacy</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#products-section" class="text-stone-600 hover:text-emerald-600 font-medium transition-colors">Products</a>
+                    <a href="#pharmacy" class="text-stone-600 hover:text-emerald-600 font-medium transition-colors">Pharmacy</a>
+                    <a href="#consultation" class="text-stone-600 hover:text-emerald-600 font-medium transition-colors">Vet Consult</a>
+                    <a href="#about" class="text-stone-600 hover:text-emerald-600 font-medium transition-colors">About</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button onclick="openAddProductModal()" class="hidden md:flex items-center space-x-2 px-4 py-2 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-all text-sm font-semibold">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Add Product</span>
+                    </button>
+                    <button onclick="toggleSearch()" class="p-2 text-stone-600 hover:text-emerald-600 transition-colors">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="toggleCart()" class="p-2 text-stone-600 hover:text-emerald-600 transition-colors relative">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-count" class="cart-badge absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                    <button class="md:hidden p-2 text-stone-600" onclick="toggleMobileMenu()">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Search Overlay -->
+        <div id="search-bar" class="hidden absolute top-full left-0 w-full bg-white border-b border-stone-200 p-4 shadow-lg">
+            <div class="max-w-3xl mx-auto relative">
+                <input type="text" id="search-input" placeholder="Search foods, medications, or symptoms..." 
+                    class="w-full pl-12 pr-4 py-3 bg-stone-100 rounded-full border-none focus:ring-2 focus:ring-emerald-500 outline-none"
+                    onkeyup="searchProducts(this.value)">
+                <i data-lucide="search" class="absolute left-4 top-3.5 w-5 h-5 text-stone-400"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider Section -->
+    <section class="relative pt-20">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="slide active" data-slide="0">
+                <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1600&h=900&fit=crop');"></div>
+                <div class="slide-overlay"></div>
+                <div class="relative z-10 h-full flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-2xl text-white space-y-6">
+                            <div class="inline-flex items-center space-x-2 bg-emerald-500/20 backdrop-blur-sm text-emerald-300 px-4 py-2 rounded-full text-sm font-semibold border border-emerald-500/30">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>New Arrival</span>
+                            </div>
+                            <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                                Premium Organic <span class="text-emerald-400">Pet Food</span>
+                            </h1>
+                            <p class="text-xl text-gray-200 leading-relaxed">
+                                Give your furry friends the nutrition they deserve with our 100% organic, veterinarian-approved food collection.
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-4">
+                                <button onclick="scrollToSection('products-section')" class="px-8 py-4 bg-emerald-600 text-white rounded-full font-semibold hover:bg-emerald-700 transition-all transform hover:scale-105 flex items-center space-x-2">
+                                    <span>Shop Now</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+                                <button onclick="scrollToSection('pharmacy')" class="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-stone-900 transition-all">
+                                    View Pharmacy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" data-slide="1">
+                <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1628009368231-7603352989c3?w=1600&h=900&fit=crop');"></div>
+                <div class="slide-overlay"></div>
+                <div class="relative z-10 h-full flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-2xl text-white space-y-6">
+                            <div class="inline-flex items-center space-x-2 bg-blue-500/20 backdrop-blur-sm text-blue-300 px-4 py-2 rounded-full text-sm font-semibold border border-blue-500/30">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                <span>Licensed Pharmacy</span>
+                            </div>
+                            <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                                Trusted <span class="text-blue-400">Veterinary</span> Medicines
+                            </h1>
+                            <p class="text-xl text-gray-200 leading-relaxed">
+                                Prescription medications, supplements, and health products delivered to your door with expert pharmacist support.
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-4">
+                                <button onclick="openRxUpload()" class="px-8 py-4 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700 transition-all transform hover:scale-105 flex items-center space-x-2">
+                                    <i data-lucide="upload" class="w-5 h-5"></i>
+                                    <span>Upload Rx</span>
+                                </button>
+                                <button onclick="scrollToSection('consultation')" class="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white text-white rounded-full font-semibold hover:bg-white hover:text-stone-900 transition-all">
+                                    Consult Vet
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" data-slide="2">
+                <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=1600&h=900&fit=crop');"></div>
+                <div class="slide-overlay"></div>
+                <div class="relative z-10 h-full flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-2xl text-white space-y-6">
+                            <div class="inline-flex items-center space-x-2 bg-orange-500/20 backdrop-blur-sm text-orange-300 px-4 py-2 rounded-full text-sm font-semibold border border-orange-500/30">
+                                <i data-lucide="heart" class="w-4 h-4"></i>
+                                <span>Care Collection</span>
+                            </div>
+                            <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                                Complete <span class="text-orange-400">Animal</span> Care
+                            </h1>
+                            <p class="text-xl text-gray-200 leading-relaxed">
+                                From nutritious meals to essential medications, we provide everything your pets need for a healthy, happy life.
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-4">
+                                <button onclick="scrollToSection('products-section')" class="px-8 py-4 bg-orange-600 text-white rounded-full font-semibold hover:bg-orange-700 transition-all transform hover:scale-105 flex items-center space-x-2">
+                                    <span>Explore All</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <div class="slider-dots">
+                <div class="dot active" onclick="goToSlide(0)"></div>
+                <div class="dot" onclick="goToSlide(1)"></div>
+                <div class="dot" onclick="goToSlide(2)"></div>
+            </div>
+
+            <!-- Arrow Controls -->
+            <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white hover:text-stone-900 transition-all z-20">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+            </button>
+            <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white hover:text-stone-900 transition-all z-20">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <section class="py-12 bg-white border-y border-stone-200 sticky top-20 z-40 shadow-sm" id="category-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center space-x-2 md:space-x-4 overflow-x-auto pb-2">
+                <button onclick="switchTab('all')" class="tab-btn tab-active px-6 py-3 rounded-full font-semibold transition-all whitespace-nowrap" data-tab="all">
+                    All Products
+                </button>
+                <button onclick="switchTab('foods')" class="tab-btn px-6 py-3 rounded-full font-semibold text-stone-600 hover:bg-stone-100 transition-all whitespace-nowrap flex items-center space-x-2" data-tab="foods">
+                    <i data-lucide="utensils" class="w-4 h-4"></i>
+                    <span>Premium Foods</span>
+                </button>
+                <button onclick="switchTab('pharmacy')" class="tab-btn px-6 py-3 rounded-full font-semibold text-stone-600 hover:bg-stone-100 transition-all whitespace-nowrap flex items-center space-x-2" data-tab="pharmacy">
+                    <i data-lucide="pill" class="w-4 h-4"></i>
+                    <span>Pharmacy</span>
+                </button>
+                <button onclick="switchTab('prescription')" class="tab-btn px-6 py-3 rounded-full font-semibold text-stone-600 hover:bg-stone-100 transition-all whitespace-nowrap flex items-center space-x-2" data-tab="prescription">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Prescription</span>
+                </button>
+                <button onclick="switchTab('toys')" class="tab-btn px-6 py-3 rounded-full font-semibold text-stone-600 hover:bg-stone-100 transition-all whitespace-nowrap flex items-center space-x-2" data-tab="toys">
+                    <i data-lucide="bone" class="w-4 h-4"></i>
+                    <span>Toys & Accessories</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-20 bg-stone-50" id="products-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-3xl font-bold text-stone-900 mb-2">Featured Products</h2>
+                    <p class="text-stone-600">Curated selection for your pet's wellbeing</p>
+                </div>
+                <div class="hidden md:flex items-center space-x-2 text-sm text-stone-500">
+                    <span>Sort by:</span>
+                    <select class="bg-transparent border-none font-semibold text-stone-900 focus:ring-0 cursor-pointer" onchange="sortProducts(this.value)">
+                        <option value="default">Popularity</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+
+            <div class="mt-16 text-center reveal">
+                <button id="load-more-btn" onclick="loadMoreProducts()" class="px-8 py-4 border-2 border-stone-900 text-stone-900 rounded-full font-semibold hover:bg-stone-900 hover:text-white transition-all flex items-center space-x-2 mx-auto">
+                    <span>Load More Products</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                </button>
+                <p id="no-more-products" class="hidden text-stone-500 mt-4">No more products to load</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pharmacy Services -->
+    <section class="py-20 bg-emerald-900 text-white relative overflow-hidden" id="pharmacy">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.1) 35px, rgba(255,255,255,.1) 70px);"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 reveal">
+                    <div class="inline-flex items-center space-x-2 bg-emerald-800 text-emerald-200 px-4 py-2 rounded-full text-sm font-semibold border border-emerald-700">
+                        <i data-lucide="shield" class="w-4 h-4"></i>
+                        <span>Licensed Veterinary Pharmacy</span>
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-bold leading-tight">
+                        Professional Pharmacy Services for All Animals
+                    </h2>
+                    <p class="text-emerald-100 text-lg leading-relaxed">
+                        Our state-licensed pharmacy provides prescription medications, compounded drugs, and professional consultation services. We work directly with veterinarians to ensure your pets receive the exact care they need.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="bg-emerald-800/50 p-6 rounded-2xl border border-emerald-700/50 backdrop-blur-sm">
+                            <i data-lucide="file-check" class="w-8 h-8 text-emerald-400 mb-3"></i>
+                            <h3 class="font-bold text-lg mb-2">Prescription Validation</h3>
+                            <p class="text-emerald-200 text-sm">Direct vet verification for all Rx orders</p>
+                        </div>
+                        <div class="bg-emerald-800/50 p-6 rounded-2xl border border-emerald-700/50 backdrop-blur-sm">
+                            <i data-lucide="flask-conical" class="w-8 h-8 text-emerald-400 mb-3"></i>
+                            <h3 class="font-bold text-lg mb-2">Compounding</h3>
+                            <p class="text-emerald-200 text-sm">Custom formulations & flavors</p>
+                        </div>
+                        <div class="bg-emerald-800/50 p-6 rounded-2xl border border-emerald-700/50 backdrop-blur-sm">
+                            <i data-lucide="syringe" class="w-8 h-8 text-emerald-400 mb-3"></i>
+                            <h3 class="font-bold text-lg mb-2">Vaccinations</h3>
+                            <p class="text-emerald-200 text-sm">On-site immunization services</p>
+                        </div>
+                        <div class="bg-emerald-800/50 p-6 rounded-2xl border border-emerald-700/50 backdrop-blur-sm">
+                            <i data-lucide="clock" class="w-8 h-8 text-emerald-400 mb-3"></i>
+                            <h3 class="font-bold text-lg mb-2">Auto-Refill</h3>
+                            <p class="text-emerald-200 text-sm">Never miss a dose program</p>
+                        </div>
+                    </div>
+
+                    <button onclick="openRxUpload()" class="px-8 py-4 bg-white text-emerald-900 rounded-full font-bold hover:bg-emerald-50 transition-all flex items-center space-x-2 inline-flex">
+                        <i data-lucide="upload" class="w-5 h-5"></i>
+                        <span>Upload Prescription</span>
+                    </button>
+                </div>
+                
+                <div class="relative reveal">
+                    <div class="absolute inset-0 bg-emerald-400 rounded-3xl rotate-3 opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1628009368231-7603352989c3?w=800&h=1000&fit=crop" alt="Veterinary pharmacy" class="relative rounded-3xl shadow-2xl w-full object-cover h-[600px]">
+                    
+                    <div class="absolute bottom-8 left-8 right-8 bg-white/95 backdrop-blur-md p-6 rounded-2xl shadow-xl text-stone-900">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-6 h-6 text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-lg">Pharmacist On-Duty</p>
+                                <p class="text-stone-600 text-sm mb-3">Have questions about medications?</p>
+                                <a href="tel:+1234567890" class="text-emerald-600 font-semibold hover:underline">Call (123) 456-7890</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Consultation -->
+    <section class="py-20 bg-white" id="consultation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-3xl lg:text-4xl font-bold text-stone-900 mb-4">Veterinary Consultation</h2>
+                <p class="text-stone-600 text-lg">Connect with licensed veterinarians from the comfort of your home. Get professional advice on nutrition, medications, and general health concerns.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-stone-50 p-8 rounded-3xl card-hover border border-stone-100 reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 mb-6">
+                        <i data-lucide="video" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Video Consultation</h3>
+                    <p class="text-stone-600 mb-6">Face-to-face virtual appointments with experienced vets. Perfect for follow-ups and non-emergency concerns.</p>
+                    <p class="text-2xl font-bold text-stone-900 mb-2">$45<span class="text-sm font-normal text-stone-500">/session</span></p>
+                    <button class="w-full py-3 border-2 border-stone-900 rounded-full font-semibold hover:bg-stone-900 hover:text-white transition-all">Book Now</button>
+                </div>
+
+                <div class="bg-stone-50 p-8 rounded-3xl card-hover border border-stone-100 relative reveal" style="transition-delay: 100ms;">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-emerald-500 text-white px-4 py-1 rounded-full text-sm font-bold">Most Popular</div>
+                    <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 mb-6">
+                        <i data-lucide="message-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Chat Support</h3>
+                    <p class="text-stone-600 mb-6">Instant messaging with veterinary professionals. Quick answers to your urgent questions.</p>
+                    <p class="text-2xl font-bold text-stone-900 mb-2">$25<span class="text-sm font-normal text-stone-500">/month</span></p>
+                    <button class="w-full py-3 bg-stone-900 text-white rounded-full font-semibold hover:bg-stone-800 transition-all">Subscribe</button>
+                </div>
+
+                <div class="bg-stone-50 p-8 rounded-3xl card-hover border border-stone-100 reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 mb-6">
+                        <i data-lucide="home" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Home Visit</h3>
+                    <p class="text-stone-600 mb-6">Veterinarian comes to your home. Ideal for anxious pets or mobility-impaired owners.</p>
+                    <p class="text-2xl font-bold text-stone-900 mb-2">$120<span class="text-sm font-normal text-stone-500">/visit</span></p>
+                    <button class="w-full py-3 border-2 border-stone-900 rounded-full font-semibold hover:bg-stone-900 hover:text-white transition-all">Schedule</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features/Trust -->
+    <section class="py-20 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-center reveal">
+                <div class="space-y-3">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto shadow-md text-emerald-600">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">FDA Approved</h3>
+                    <p class="text-stone-600 text-sm">All medications meet strict safety standards</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto shadow-md text-emerald-600">
+                        <i data-lucide="leaf" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Organic Foods</h3>
+                    <p class="text-stone-600 text-sm">100% natural ingredients, no fillers</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto shadow-md text-emerald-600">
+                        <i data-lucide="truck" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Fast Delivery</h3>
+                    <p class="text-stone-600 text-sm">Same-day delivery for local orders</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto shadow-md text-emerald-600">
+                        <i data-lucide="headphones" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">24/7 Support</h3>
+                    <p class="text-stone-600 text-sm">Round-the-clock pharmacy assistance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-300 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2 text-white mb-4">
+                        <i data-lucide="heart" class="w-6 h-6 text-emerald-500"></i>
+                        <span class="text-xl font-bold">Animals Foods & Pharmacy</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">Your trusted partner in pet health and nutrition. Providing premium products and professional pharmaceutical services since 2010.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Dog Food</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Cat Food</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Prescription Meds</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Supplements</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Pharmacy</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Upload Rx</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Auto-Refill</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Drug Information</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Side Effects</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>123 Pet Care Lane, Animal City</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>(123) 456-7890</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>care@animalsfoods.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 Animals Foods & Pharmacy. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">HIPAA Compliance</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 translate-x-full" id="cart-panel">
+            <div class="p-6 border-b border-stone-200 flex justify-between items-center">
+                <h2 class="text-xl font-bold text-stone-900">Your Cart</h2>
+                <button onclick="toggleCart()" class="p-2 hover:bg-stone-100 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-6 h-[calc(100vh-200px)] overflow-y-auto" id="cart-items">
+                <div class="text-center text-stone-500 mt-12">
+                    <i data-lucide="shopping-bag" class="w-16 h-16 mx-auto mb-4 opacity-30"></i>
+                    <p>Your cart is empty</p>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-stone-200 bg-white">
+                <div class="flex justify-between mb-4 text-lg font-bold">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="w-full py-4 bg-stone-900 text-white rounded-full font-bold hover:bg-stone-800 transition-all">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="fixed inset-0 z-50 hidden add-product-modal flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60" onclick="closeAddProductModal()"></div>
+        <div class="relative bg-white rounded-3xl p-8 max-w-2xl w-full shadow-2xl transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto" id="add-product-content">
+            <button onclick="closeAddProductModal()" class="absolute top-4 right-4 p-2 hover:bg-stone-100 rounded-full transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600">
+                    <i data-lucide="package-plus" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-stone-900 mb-2">Add New Product</h3>
+                <p class="text-stone-600">Add a new product to your store inventory</p>
+            </div>
+
+            <form id="add-product-form" onsubmit="handleAddProduct(event)" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-stone-700">Product Name</label>
+                        <input type="text" name="name" required placeholder="e.g., Premium Dog Food" 
+                            class="form-input w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-stone-700">Price ($)</label>
+                        <input type="number" name="price" required step="0.01" min="0" placeholder="29.99" 
+                            class="form-input w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-stone-700">Category</label>
+                        <select name="category" required 
+                            class="form-input w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none bg-white">
+                            <option value="foods">Premium Foods</option>
+                            <option value="pharmacy">Pharmacy</option>
+                            <option value="prescription">Prescription</option>
+                            <option value="toys">Toys & Accessories</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-stone-700">Badge (Optional)</label>
+                        <input type="text" name="badge" placeholder="e.g., New, Sale, Best Seller" 
+                            class="form-input w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-stone-700">Description</label>
+                    <textarea name="description" required rows="3" placeholder="Describe your product..." 
+                        class="form-input w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none resize-none"></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-stone-700">Image URL</label>
+                    <input type="url" name="image" required placeholder="https://images.unsplash.com/..." 
+                        class="form-input w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                    <p class="text-xs text-stone-500">Use Unsplash or similar image URLs for best results</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-stone-700">Rating (0-5)</label>
+                        <input type="number" name="rating" step="0.1" min="0" max="5" value="4.5" 
+                            class="form-input w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-stone-700">Reviews Count</label>
+                        <input type="number" name="reviews" min="0" value="0" 
+                            class="form-input w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none">
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2 pt-2">
+                    <input type="checkbox" name="rx" id="rx-checkbox" class="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500 border-stone-300">
+                    <label for="rx-checkbox" class="text-stone-700 font-medium">Prescription Required (Rx)</label>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-emerald-600 text-white rounded-full font-bold hover:bg-emerald-700 transition-all flex items-center justify-center space-x-2 mt-6">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                    <span>Add Product to Store</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Prescription Upload Modal -->
+    <div id="rx-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeRxUpload()"></div>
+        <div class="relative bg-white rounded-3xl p-8 max-w-lg w-full shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="rx-modal-content">
+            <button onclick="closeRxUpload()" class="absolute top-4 right-4 p-2 hover:bg-stone-100 rounded-full transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600">
+                    <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-stone-900 mb-2">Upload Prescription</h3>
+                <p class="text-stone-600">Our pharmacists will verify your prescription within 2 hours</p>
+            </div>
+
+            <div class="border-3 border-dashed border-stone-300 rounded-2xl p-8 text-center mb-6 hover:border-emerald-500 hover:bg-emerald-50/30 transition-all cursor-pointer group">
+                <i data-lucide="file-up" class="w-12 h-12 text-stone-400 group-hover:text-emerald-500 mx-auto mb-3 transition-colors"></i>
+                <p class="font-semibold text-stone-700 mb-1">Click to upload or drag and drop</p>
+                <p class="text-sm text-stone-500">PDF, JPG, or PNG up to 10MB</p>
+            </div>
+
+            <div class="space-y-4 mb-6">
+                <input type="text" placeholder="Veterinarian Name" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                <input type="text" placeholder="Clinic Name" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+                <input type="tel" placeholder="Phone Number" class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all">
+            </div>
+
+            <button class="w-full py-4 bg-emerald-600 text-white rounded-full font-bold hover:bg-emerald-700 transition-all flex items-center justify-center space-x-2">
+                <span>Submit Prescription</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+            
+            <p class="text-center text-xs text-stone-500 mt-4 flex items-center justify-center space-x-1">
+                <i data-lucide="shield-check" class="w-3 h-3"></i>
+                <span>HIPAA compliant secure upload</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Product Data - Extended with more products for load more functionality
+        let allProducts = [
+            {
+                id: 1,
+                name: "Royal Canin Veterinary Diet",
+                category: "foods",
+                price: 68.99,
+                image: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=600&h=600&fit=crop",
+                badge: "Vet Recommended",
+                description: "Gastrointestinal formula for sensitive stomachs",
+                rating: 4.8,
+                reviews: 234,
+                rx: false
+            },
+            {
+                id: 2,
+                name: "Carprofen 75mg (Rx)",
+                category: "pharmacy",
+                subcategory: "prescription",
+                price: 45.50,
+                image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&h=600&fit=crop",
+                badge: "Prescription Required",
+                description: "Non-steroidal anti-inflammatory for dogs",
+                rating: 4.9,
+                reviews: 189,
+                rx: true
+            },
+            {
+                id: 3,
+                name: "Blue Buffalo Wilderness",
+                category: "foods",
+                price: 54.99,
+                image: "https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=600&h=600&fit=crop",
+                badge: "Grain-Free",
+                description: "High-protein salmon recipe for adult dogs",
+                rating: 4.7,
+                reviews: 567,
+                rx: false
+            },
+            {
+                id: 4,
+                name: "Apoquel 16mg (Rx)",
+                category: "pharmacy",
+                subcategory: "prescription",
+                price: 89.99,
+                image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600&h=600&fit=crop",
+                badge: "Prescription Required",
+                description: "Controls allergic itch in dogs",
+                rating: 4.9,
+                reviews: 423,
+                rx: true
+            },
+            {
+                id: 5,
+                name: "Hill's Science Diet Senior",
+                category: "foods",
+                price: 62.99,
+                image: "https://images.unsplash.com/photo-1608408843596-b311965e0469?w=600&h=600&fit=crop",
+                badge: "Age 7+",
+                description: "Joint support and cognitive health formula",
+                rating: 4.8,
+                reviews: 312,
+                rx: false
+            },
+            {
+                id: 6,
+                name: "Heartgard Plus",
+                category: "pharmacy",
+                price: 42.00,
+                image: "https://images.unsplash.com/photo-1623366302587-b38b1ddaefd9?w=600&h=600&fit=crop",
+                badge: "Monthly Prevention",
+                description: "Heartworm and parasite prevention",
+                rating: 4.9,
+                reviews: 892,
+                rx: false
+            },
+            // Additional products for "Load More"
+            {
+                id: 7,
+                name: "KONG Extreme Dog Toy",
+                category: "toys",
+                price: 19.99,
+                image: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=600&h=600&fit=crop",
+                badge: "Best Seller",
+                description: "Ultra-durable rubber toy for power chewers",
+                rating: 4.8,
+                reviews: 1205,
+                rx: false
+            },
+            {
+                id: 8,
+                name: "Prednisone 5mg (Rx)",
+                category: "pharmacy",
+                subcategory: "prescription",
+                price: 25.00,
+                image: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&h=600&fit=crop",
+                badge: "Prescription Required",
+                description: "Corticosteroid for inflammation and allergies",
+                rating: 4.7,
+                reviews: 156,
+                rx: true
+            },
+            {
+                id: 9,
+                name: "Wellness Core Cat Food",
+                category: "foods",
+                price: 48.99,
+                image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&h=600&fit=crop",
+                badge: "Grain-Free",
+                description: "Protein-rich nutrition for indoor cats",
+                rating: 4.9,
+                reviews: 445,
+                rx: false
+            },
+            {
+                id: 10,
+                name: "Flea & Tick Collar",
+                category: "pharmacy",
+                price: 35.99,
+                image: "https://images.unsplash.com/photo-1601758124096-1fd661873b95?w=600&h=600&fit=crop",
+                badge: "8 Month Protection",
+                description: "Seresto collar for continuous protection",
+                rating: 4.6,
+                reviews: 678,
+                rx: false
+            },
+            {
+                id: 11,
+                name: "Cat Scratching Post",
+                category: "toys",
+                price: 89.99,
+                image: "https://images.unsplash.com/photo-1545249390-6bdfa2aeb481?w=600&h=600&fit=crop",
+                badge: "Furniture Saver",
+                description: "Tall sisal post with perch and toy",
+                rating: 4.7,
+                reviews: 234,
+                rx: false
+            },
+            {
+                id: 12,
+                name: "Gabapentin 100mg (Rx)",
+                category: "pharmacy",
+                subcategory: "prescription",
+                price: 32.50,
+                image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=600&h=600&fit=crop",
+                badge: "Prescription Required",
+                description: "Pain management and anxiety relief",
+                rating: 4.8,
+                reviews: 198,
+                rx: true
+            }
+        ];
+
+        let displayedProducts = [];
+        let cart = [];
+        let currentTab = 'all';
+        let productsPerLoad = 6;
+        let currentLoadIndex = 0;
+        let currentSort = 'default';
+
+        // Slider Variables
+        let currentSlide = 0;
+        let slideInterval;
+        const totalSlides = 3;
+
+        // Initialize Slider
+        function initSlider() {
+            startSlideInterval();
+        }
+
+        function startSlideInterval() {
+            slideInterval = setInterval(() => {
+                nextSlide();
+            }, 5000);
+        }
+
+        function resetSlideInterval() {
+            clearInterval(slideInterval);
+            startSlideInterval();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+            resetSlideInterval();
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+            resetSlideInterval();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+            resetSlideInterval();
+        }
+
+        function updateSlider() {
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Initialize Products
+        function initProducts() {
+            // Start with first 6 products
+            displayedProducts = allProducts.slice(0, productsPerLoad);
+            currentLoadIndex = productsPerLoad;
+            renderProducts();
+        }
+
+        // Load More Products
+        function loadMoreProducts() {
+            const remaining = allProducts.slice(currentLoadIndex, currentLoadIndex + productsPerLoad);
+            
+            if (remaining.length === 0) {
+                document.getElementById('load-more-btn').classList.add('hidden');
+                document.getElementById('no-more-products').classList.remove('hidden');
+                return;
+            }
+            
+            displayedProducts = [...displayedProducts, ...remaining];
+            currentLoadIndex += productsPerLoad;
+            
+            renderProducts();
+            
+            // Hide button if no more products
+            if (currentLoadIndex >= allProducts.length) {
+                document.getElementById('load-more-btn').classList.add('hidden');
+                document.getElementById('no-more-products').classList.remove('hidden');
+            }
+        }
+
+        // Sort Products
+        function sortProducts(sortType) {
+            currentSort = sortType;
+            
+            let sorted = [...displayedProducts];
+            
+            switch(sortType) {
+                case 'price-low':
+                    sorted.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sorted.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    sorted.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                default:
+                    // Keep original order
+                    break;
+            }
+            
+            renderSortedProducts(sorted);
+        }
+
+        // Search Products
+        function searchProducts(query) {
+            if (!query) {
+                renderProducts();
+                return;
+            }
+            
+            const filtered = displayedProducts.filter(p => 
+                p.name.toLowerCase().includes(query.toLowerCase()) ||
+                p.description.toLowerCase().includes(query.toLowerCase()) ||
+                p.category.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            renderSortedProducts(filtered);
+        }
+
+        // Render Products
+        function renderProducts() {
+            const filtered = currentTab === 'all' 
+                ? displayedProducts 
+                : displayedProducts.filter(p => p.category === currentTab || p.subcategory === currentTab);
+            
+            renderSortedProducts(filtered);
+        }
+
+        function renderSortedProducts(products) {
+            const grid = document.getElementById('products-grid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i data-lucide="search-x" class="w-16 h-16 mx-auto mb-4 text-stone-300"></i>
+                        <p class="text-stone-500 text-lg">No products found</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+            
+            grid.innerHTML = products.map(product => `
+                <div class="bg-white rounded-3xl overflow-hidden card-hover border border-stone-100 reveal active">
+                    <div class="relative h-64 overflow-hidden bg-stone-100">
+                        <img src="${product.image}" alt="${product.name}" 
+                            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                            onerror="this.src='https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=600&fit=crop'">
+                        
+                        ${product.badge ? `
+                            <div class="category-badge px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-bold ${product.rx ? 'text-red-600' : 'text-emerald-600'} shadow-sm">
+                                ${product.badge}
+                            </div>
+                        ` : ''}
+                        
+                        ${product.rx ? `
+                            <div class="absolute top-4 right-4 prescription-stamp px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/90 backdrop-blur-sm">
+                                Rx Only
+                            </div>
+                        ` : ''}
+                        
+                        <button onclick="addToCart(${product.id})" class="absolute bottom-4 right-4 w-12 h-12 bg-stone-900 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-emerald-600 transition-colors transform hover:scale-110">
+                            <i data-lucide="plus" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center space-x-1 mb-2">
+                            <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                            <span class="text-sm font-semibold text-stone-900">${product.rating}</span>
+                            <span class="text-sm text-stone-500">(${product.reviews})</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">${product.name}</h3>
+                        <p class="text-stone-600 text-sm mb-4 line-clamp-2">${product.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-stone-900">$${product.price.toFixed(2)}</span>
+                            ${product.rx ? '<span class="text-xs text-stone-500 bg-stone-100 px-2 py-1 rounded">Prescription required</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        // Tab Switching
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if(btn.dataset.tab === tab) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-stone-600', 'hover:bg-stone-100');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-stone-600', 'hover:bg-stone-100');
+                }
+            });
+            
+            renderProducts();
+        }
+
+        // Add Product Modal Functions
+        function openAddProductModal() {
+            const modal = document.getElementById('add-product-modal');
+            const content = document.getElementById('add-product-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeAddProductModal() {
+            const modal = document.getElementById('add-product-modal');
+            const content = document.getElementById('add-product-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function handleAddProduct(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const newProduct = {
+                id: Date.now(), // Unique ID
+                name: formData.get('name'),
+                price: parseFloat(formData.get('price')),
+                category: formData.get('category'),
+                subcategory: formData.get('category') === 'prescription' ? 'prescription' : undefined,
+                badge: formData.get('badge') || (formData.get('rx') ? 'Prescription Required' : 'New'),
+                description: formData.get('description'),
+                image: formData.get('image'),
+                rating: parseFloat(formData.get('rating')) || 4.5,
+                reviews: parseInt(formData.get('reviews')) || 0,
+                rx: formData.get('rx') === 'on'
+            };
+            
+            // Add to beginning of array
+            allProducts.unshift(newProduct);
+            displayedProducts.unshift(newProduct);
+            
+            // Reset form and close modal
+            event.target.reset();
+            closeAddProductModal();
+            
+            // Re-render
+            renderProducts();
+            
+            // Show success notification
+            showNotification('Product added successfully!', 'success');
+            
+            // Scroll to products
+            scrollToSection('products-section');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-4 z-50 px-6 py-4 rounded-xl shadow-2xl transform transition-all duration-300 translate-x-full ${type === 'success' ? 'bg-emerald-600' : 'bg-red-600'} text-white flex items-center space-x-3`;
+            notification.innerHTML = `
+                <i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}" class="w-5 h-5"></i>
+                <span class="font-semibold">${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Cart Functions
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if(existing) {
+                existing.quantity++;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cart-count');
+            const items = document.getElementById('cart-items');
+            const total = document.getElementById('cart-total');
+            
+            if(count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+            
+            if(cart.length === 0) {
+                items.innerHTML = `
+                    <div class="text-center text-stone-500 mt-12">
+                        <i data-lucide="shopping-bag" class="w-16 h-16 mx-auto mb-4 opacity-30"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+            } else {
+                items.innerHTML = cart.map(item => `
+                    <div class="flex space-x-4 mb-4 pb-4 border-b border-stone-100">
+                        <img src="${item.image}" class="w-20 h-20 rounded-xl object-cover" onerror="this.src='https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=600&fit=crop'">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-stone-900 text-sm mb-1">${item.name}</h4>
+                            <p class="text-stone-500 text-xs mb-2">Qty: ${item.quantity}</p>
+                            <p class="font-bold text-emerald-600">$${(item.price * item.quantity).toFixed(2)}</p>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-stone-400 hover:text-red-500 transition-colors">
+                            <i data-lucide="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            total.textContent = '$' + totalAmount.toFixed(2);
+            
+            lucide.createIcons();
+        }
+
+        function toggleCart(forceOpen = false) {
+            const sidebar = document.getElementById('cart-sidebar');
+            const panel = document.getElementById('cart-panel');
+            
+            if(forceOpen || sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                setTimeout(() => {
+                    panel.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    sidebar.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Search Toggle
+        function toggleSearch() {
+            const search = document.getElementById('search-bar');
+            search.classList.toggle('hidden');
+            if(!search.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        // Prescription Modal
+        function openRxUpload() {
+            const modal = document.getElementById('rx-modal');
+            const content = document.getElementById('rx-modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeRxUpload() {
+            const modal = document.getElementById('rx-modal');
+            const content = document.getElementById('rx-modal-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Scroll to section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({behavior: 'smooth'});
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            alert('Mobile menu would open here');
+        }
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initSlider();
+            initProducts();
+            
+            // Observe elements for reveal
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if(window.scrollY > 50) {
+                    nav.classList.add('shadow-md');
+                } else {
+                    nav.classList.remove('shadow-md');
+                }
+            });
+        });
+
+        // Close modals on escape
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape') {
+                closeRxUpload();
+                closeAddProductModal();
+                document.getElementById('cart-sidebar').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
